@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      APP_NAME: "Leasein Equipos"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      # Clave solo para desarrollo local. En producción se define APP_KEY en el proveedor.
+      APP_KEY: ${APP_KEY:-base64:Rm9yTG9jYWxEb2NrZXJEZXZlbG9wbWVudE9ubHkxMjM=}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: leasein_equipos
+      DB_USERNAME: leasein
+      DB_PASSWORD: leasein
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: leasein_equipos
+      POSTGRES_USER: leasein
+      POSTGRES_PASSWORD: leasein
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leasein -d leasein_equipos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
