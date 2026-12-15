@@ -10,6 +10,10 @@ services:
     branch: main
     healthCheckPath: /up
     envVars:
+      - key: APP_NAME
+        value: Leasein Equipos
+      - key: APP_LOCALE
+        value: es
       - key: APP_ENV
         value: production
       - key: APP_DEBUG
