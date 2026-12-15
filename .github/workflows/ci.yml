@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (PHP 8.4 + PostgreSQL)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: leasein_equipos_test
+          POSTGRES_USER: leasein
+          POSTGRES_PASSWORD: leasein
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U leasein -d leasein_equipos_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Los tests corren contra PostgreSQL real (no SQLite) para probar las consultas de producción.
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: leasein_equipos_test
+      DB_USERNAME: leasein
+      DB_PASSWORD: leasein
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql
+          coverage: none
+
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Preparar .env
+        run: cp .env.example .env && php artisan key:generate
+
+      - name: Estilo de código (Pint)
+        run: vendor/bin/pint --test
+
+      - name: Tests
+        run: php artisan test
+
+  frontend:
+    name: Frontend (Vue 3 + TypeScript)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tipos (vue-tsc)
+        run: npm run types
+
+      - name: Tests (Vitest)
+        run: npm test
+
+      - name: Build (Vite)
+        run: npm run build
