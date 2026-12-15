@@ -212,3 +212,4 @@ La aplicación se despliega en **Render** con el mismo `Dockerfile` y la base de
 - **`develop`:** rama de integración.
 - **Cada cambio en su rama**, por ejemplo `feature/equipos-api`, `feature/docker-postgres`, `feature/frontend-vue`, `ci/github-actions` o `docs/readme`. Entra a `develop` mediante un **pull request** ([ver PRs](https://github.com/BJRM03/leasein-equipos/pulls?q=is%3Apr)).
 - **Commits** con el formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/): `feat`, `fix`, `test`, `build`, `ci`, `docs`.
+- **Versiones** con [Versionado Semántico](https://semver.org/lang/es/). Cada versión sale de una rama `release/vX.Y.Z` que entra a `main` por pull request. Luego se crea el tag `vX.Y.Z` con su [GitHub Release](https://github.com/BJRM03/leasein-equipos/releases), y la misma rama vuelve a `develop`. Los cambios de cada versión están en el [CHANGELOG](CHANGELOG.md).
