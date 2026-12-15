@@ -7,7 +7,7 @@ Aplicación fullstack para **filtrar códigos de equipos pegados desde Excel y v
 
 | | |
 |---|---|
-| **Demo desplegada** | _Pendiente: se agrega el enlace al desplegar._ |
+| **Demo desplegada** | https://leasein-equipos.onrender.com (plan gratuito: la primera carga tras un rato sin visitas puede tardar cerca de un minuto) |
 | **Código** | https://github.com/BJRM03/leasein-equipos |
 
 ## Funcionalidades
@@ -196,10 +196,10 @@ GitHub Actions ejecuta todo lo anterior en cada push y pull request, con los tes
 
 La aplicación se despliega en **Render** con el mismo `Dockerfile` y la base de datos en **Neon**, un PostgreSQL administrado.
 
-1. **Crear la base de datos.** En Neon, crea un proyecto PostgreSQL y copia su cadena de conexión (`postgresql://…?sslmode=require`).
+1. **Crear la base de datos.** En Neon, crea un proyecto PostgreSQL en la misma región que el servicio de Render (la demo usa N. Virginia). Copia su cadena de conexión directa, con **Connection pooling** desactivado (`postgresql://…?sslmode=require`).
 2. **Crear el servicio en Render.** Ve a **New → Blueprint**, elige este repositorio y Render leerá [`render.yaml`](render.yaml). Completa dos variables:
    - `DB_URL`: la cadena de conexión de Neon.
-   - `APP_KEY`: una clave nueva, generada con `php artisan key:generate --show`.
+   - `APP_KEY`: una clave nueva. Puede generarse con `php artisan key:generate --show` o con el botón **Generate** de Render, que crea una cadena de 32 caracteres que Laravel también acepta.
 3. **Desplegar.** Render construye la imagen y la app arranca. Al iniciar, ejecuta las migraciones y carga los datos de ejemplo.
 
 **Configuración de producción:** `APP_DEBUG=false`, sesiones en cookie y caché en archivos, para no escribir en la base de datos en cada visita. Además, `trustProxies` hace que Laravel genere URLs `https` detrás del proxy de Render.
