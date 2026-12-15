@@ -4,6 +4,20 @@ Todos los cambios importantes del proyecto se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.1.1] - 2026-12-15
+
+### Agregado
+
+- Enlace de la demo desplegada en Render, con el aviso de arranque en frío del plan gratuito. ([#10](https://github.com/BJRM03/leasein-equipos/pull/10))
+
+### Corregido
+
+- La pestaña del navegador en producción mostraba "Laravel": el Blueprint de Render ahora define `APP_NAME` y `APP_LOCALE`. ([#11](https://github.com/BJRM03/leasein-equipos/pull/11))
+
+### Documentación
+
+- Pasos de despliegue más precisos: conexión directa de Neon (sin pooling) y el botón Generate de Render para `APP_KEY`. ([#10](https://github.com/BJRM03/leasein-equipos/pull/10))
+
 ## [0.1.0] - 2026-12-15
 
 ### Agregado
@@ -22,4 +36,5 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - README con instalación, API, decisiones técnicas y flujo de Git. ([#5](https://github.com/BJRM03/leasein-equipos/pull/5))
 - Configuración de despliegue en Render (Blueprint) con PostgreSQL en Neon. ([#6](https://github.com/BJRM03/leasein-equipos/pull/6))
 
+[0.1.1]: https://github.com/BJRM03/leasein-equipos/releases/tag/v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-equipos/releases/tag/v0.1.0
