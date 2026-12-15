@@ -1,6 +1,11 @@
+/*
+ * Orden de las capas: los estilos de PrimeVue van antes que los utilitarios de
+ * Tailwind, así una clase como "font-mono" puede ajustar un componente de PrimeVue.
+ */
+@layer theme, base, primevue, components, utilities;
+
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
