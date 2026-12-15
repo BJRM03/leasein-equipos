@@ -1,0 +1,28 @@
+# Blueprint de Render: crea el servicio web a partir del Dockerfile.
+# La base de datos PostgreSQL es externa (Neon) y se conecta con DB_URL.
+# Los valores con "sync: false" se completan en el panel de Render al crear el Blueprint.
+services:
+  - type: web
+    name: leasein-equipos
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: file
+      - key: PORT
+        value: "8080"

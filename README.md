@@ -27,7 +27,7 @@ Aplicación fullstack para **filtrar códigos de equipos pegados desde Excel y v
 | Frontend | Vue 3 (Composition API + TypeScript), PrimeVue 4 (tema Aura), Tailwind CSS 4, Vite 8 |
 | Pruebas | PHPUnit (API), Vitest (lógica del frontend), vue-tsc (tipos) |
 | Calidad | Laravel Pint, GitHub Actions (CI con PostgreSQL real) |
-| Infraestructura | Docker (Nginx + PHP-FPM), Docker Compose |
+| Infraestructura | Docker (Nginx + PHP-FPM), Docker Compose, Render + Neon (despliegue) |
 
 ## Cómo levantar el proyecto
 
@@ -191,6 +191,20 @@ vendor/bin/pint      # estilo de código PHP
 ```
 
 GitHub Actions ejecuta todo lo anterior en cada push y pull request, con los tests de la API corriendo contra **PostgreSQL 17 real**.
+
+## Despliegue
+
+La aplicación se despliega en **Render** con el mismo `Dockerfile` y la base de datos en **Neon**, un PostgreSQL administrado.
+
+1. **Crear la base de datos.** En Neon, crea un proyecto PostgreSQL y copia su cadena de conexión (`postgresql://…?sslmode=require`).
+2. **Crear el servicio en Render.** Ve a **New → Blueprint**, elige este repositorio y Render leerá [`render.yaml`](render.yaml). Completa dos variables:
+   - `DB_URL`: la cadena de conexión de Neon.
+   - `APP_KEY`: una clave nueva, generada con `php artisan key:generate --show`.
+3. **Desplegar.** Render construye la imagen y la app arranca. Al iniciar, ejecuta las migraciones y carga los datos de ejemplo.
+
+**Configuración de producción:** `APP_DEBUG=false`, sesiones en cookie y caché en archivos, para no escribir en la base de datos en cada visita. Además, `trustProxies` hace que Laravel genere URLs `https` detrás del proxy de Render.
+
+> En el plan gratuito de Render, el servicio se apaga tras unos minutos sin visitas. La primera carga después de eso puede tardar alrededor de un minuto.
 
 ## Flujo de trabajo con Git
 
