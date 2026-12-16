@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Filtra y valida códigos de equipos pegados desde Excel.">
 
-        <title>{{ config('app.name') }}</title>
+        <title>Equipos en alquiler · Leasein (reto técnico, Parte 1)</title>
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.ts'])

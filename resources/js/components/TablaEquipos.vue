@@ -4,11 +4,10 @@ import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
 import InputText from 'primevue/inputtext';
-import Tag from 'primevue/tag';
 import { computed, ref } from 'vue';
 import type { EstadoEquipo, FilaEquipo } from '@/types/equipo';
 
-defineProps<{
+const props = defineProps<{
     equipos: FilaEquipo[];
     cargando: boolean;
 }>();
@@ -43,11 +42,12 @@ function limpiarFiltros(): void {
     filtros.value = filtrosVacios();
 }
 
-const severidadEstado: Record<EstadoEquipo, string> = {
-    alquilado: 'info',
-    disponible: 'success',
-    mantenimiento: 'warn',
-    de_baja: 'secondary',
+/** Color del punto que acompaña a cada estado. */
+const colorEstado: Record<EstadoEquipo, string> = {
+    alquilado: 'bg-marca',
+    disponible: 'bg-emerald-600',
+    mantenimiento: 'bg-amber-500',
+    de_baja: 'bg-zinc-400',
 };
 </script>
 
@@ -64,15 +64,18 @@ const severidadEstado: Record<EstadoEquipo, string> = {
         paginator-template="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport"
         current-page-report-template="{first}–{last} de {totalRecords}"
         removable-sort
-        striped-rows
+        row-hover
         scrollable
         size="small"
         table-style="min-width: 48rem"
-        class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+        class="tabla-equipos overflow-hidden rounded-2xl border border-zinc-200 bg-white"
     >
         <template #header>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="font-medium text-slate-800">Equipos</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 py-1">
+                <h2 class="font-semibold">
+                    Equipos
+                    <span class="ml-1 text-sm font-medium text-zinc-500 tabular-nums">{{ props.equipos.length }}</span>
+                </h2>
                 <Button
                     v-if="hayFiltrosDeColumna"
                     label="Quitar filtros de columna"
@@ -86,7 +89,7 @@ const severidadEstado: Record<EstadoEquipo, string> = {
         </template>
 
         <template #empty>
-            <p class="py-6 text-center text-slate-500">No hay equipos que coincidan con los filtros.</p>
+            <p class="py-8 text-center text-sm text-zinc-500">No hay equipos que coincidan con los filtros.</p>
         </template>
 
         <Column
@@ -99,13 +102,12 @@ const severidadEstado: Record<EstadoEquipo, string> = {
             sortable
         >
             <template #body="{ data }: { data: FilaEquipo }">
-                <span v-if="columna.campo === 'codigo'" class="font-mono font-medium">{{ data.codigo }}</span>
-                <Tag
-                    v-else-if="columna.campo === 'estado_label'"
-                    :value="data.estado_label"
-                    :severity="severidadEstado[data.estado]"
-                />
-                <span v-else-if="columna.campo === 'fecha_entrega'">{{ data.fecha_entrega_texto || '—' }}</span>
+                <span v-if="columna.campo === 'codigo'" class="font-mono text-[0.8125rem] font-medium">{{ data.codigo }}</span>
+                <span v-else-if="columna.campo === 'estado_label'" class="inline-flex items-center gap-2 whitespace-nowrap">
+                    <span class="size-2 rounded-full" :class="colorEstado[data.estado]" aria-hidden="true" />
+                    {{ data.estado_label }}
+                </span>
+                <span v-else-if="columna.campo === 'fecha_entrega'" class="tabular-nums">{{ data.fecha_entrega_texto || '—' }}</span>
                 <span v-else>{{ data[columna.campo] ?? '—' }}</span>
             </template>
 
