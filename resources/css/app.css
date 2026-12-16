@@ -9,6 +9,25 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-marca: #ff5500;
+    --color-marca-texto: #c24100;
+    --color-tinta: #141414;
+    --color-fondo: #f7f8f9;
+}
+
+/* Encabezados de la tabla: rótulos cortos en mayúsculas, como en un inventario. */
+@layer components {
+    .tabla-equipos .p-datatable-column-title {
+        color: #71717a;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .tabla-equipos .p-datatable-header {
+        border-bottom: 1px solid #e4e4e7;
+    }
 }

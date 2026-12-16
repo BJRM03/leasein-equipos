@@ -18,11 +18,11 @@ const emit = defineEmits<{
 </script>
 
 <template>
-    <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <form class="space-y-3" @submit.prevent="emit('filtrar')">
+    <section class="rounded-2xl border border-zinc-200 bg-white p-5">
+        <form class="space-y-4" @submit.prevent="emit('filtrar')">
             <div class="space-y-1">
-                <label for="codigos-pegados" class="block font-medium text-slate-800">Códigos pegados</label>
-                <p id="codigos-ayuda" class="text-sm text-slate-500">
+                <label for="codigos-pegados" class="block font-semibold">Códigos pegados</label>
+                <p id="codigos-ayuda" class="text-sm text-zinc-500">
                     Pega una columna desde Excel: un código por línea (máx. {{ MAX_CODIGOS }}).
                 </p>
             </div>
@@ -37,7 +37,7 @@ const emit = defineEmits<{
                 spellcheck="false"
             />
 
-            <p class="text-sm text-slate-500" aria-live="polite">
+            <p class="text-sm text-zinc-500" aria-live="polite">
                 {{ cantidadDetectada }} {{ cantidadDetectada === 1 ? 'código detectado' : 'códigos detectados' }}
             </p>
 
@@ -45,7 +45,8 @@ const emit = defineEmits<{
                 <Button
                     type="submit"
                     label="Filtrar por códigos pegados"
-                    icon="pi pi-filter"
+                    icon="pi pi-arrow-right"
+                    icon-pos="right"
                     :loading="validando"
                     class="grow"
                 />

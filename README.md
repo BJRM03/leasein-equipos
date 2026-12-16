@@ -18,13 +18,14 @@ Aplicación fullstack para **filtrar códigos de equipos pegados desde Excel y v
 - **Botón "Filtrar por códigos pegados".** La tabla muestra solo los equipos cuyo código contiene alguno de los códigos pegados, y se puede combinar con los filtros de columna.
 - **Alerta visual con los códigos no encontrados.** Viene de la API `POST /api/validar-equipos` e incluye un botón para copiarlos.
 - **Validación en el frontend y en el backend**, con los mismos límites y mensajes en español.
+- **Identidad visual de Leasein:** negro, blanco y naranja `#FF5500` como acento, con Montserrat como en [leasein.pe](https://leasein.pe). Un resumen arriba muestra cuántos equipos hay en cada estado.
 
 ## Tecnologías
 
 | Capa | Tecnología |
 |---|---|
 | Backend | PHP 8.4, Laravel 13, PostgreSQL 17 |
-| Frontend | Vue 3 (Composition API + TypeScript), PrimeVue 4 (tema Aura), Tailwind CSS 4, Vite 8 |
+| Frontend | Vue 3 (Composition API + TypeScript), PrimeVue 4 (tema Aura con los colores de Leasein), Tailwind CSS 4, Vite 8 |
 | Pruebas | PHPUnit (API), Vitest (lógica del frontend), vue-tsc (tipos) |
 | Calidad | Laravel Pint, GitHub Actions (CI con PostgreSQL real) |
 | Infraestructura | Docker (Nginx + PHP-FPM), Docker Compose, Render + Neon (despliegue) |
