@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import Button from 'primevue/button';
 import Message from 'primevue/message';
-import Tag from 'primevue/tag';
 import { computed, ref } from 'vue';
 import type { ResultadoValidacion } from '@/types/equipo';
 
@@ -36,7 +35,7 @@ async function copiarNoEncontrados(): Promise<void> {
     <div aria-live="polite" class="space-y-3">
         <Message v-if="error" severity="error" icon="pi pi-times-circle">{{ error }}</Message>
 
-        <p v-else-if="validando" class="flex items-center gap-2 text-sm text-slate-500">
+        <p v-else-if="validando" class="flex items-center gap-2 text-sm text-zinc-500">
             <i class="pi pi-spin pi-spinner" aria-hidden="true" />
             Verificando los códigos con el servidor…
         </p>
@@ -55,7 +54,7 @@ async function copiarNoEncontrados(): Promise<void> {
                     </p>
                     <ul class="flex flex-wrap gap-1.5" aria-label="Códigos no encontrados">
                         <li v-for="codigo in resultado.no_encontrados" :key="codigo">
-                            <Tag :value="codigo" severity="warn" class="font-mono" />
+                            <code class="rounded-md bg-white px-1.5 py-0.5 font-mono text-xs ring-1 ring-amber-300">{{ codigo }}</code>
                         </li>
                     </ul>
                     <Button
