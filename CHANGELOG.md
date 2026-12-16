@@ -4,6 +4,18 @@ Todos los cambios importantes del proyecto se registran en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.0] - 2026-12-15
+
+Primera versión estable, la que se entrega para el reto técnico.
+
+### Cambiado
+
+- Identidad visual de Leasein en toda la vista ([#14](https://github.com/BJRM03/leasein-equipos/pull/14)):
+  - Montserrat como tipografía y un tema de PrimeVue en negro, grises y el naranja `#FF5500` de la marca.
+  - Barra superior con la marca y un resumen del inventario por estado.
+  - Estados con un punto de color en lugar de etiquetas pastel.
+- La pestaña del navegador muestra "Equipos en alquiler · Leasein (reto técnico, Parte 1)". ([#14](https://github.com/BJRM03/leasein-equipos/pull/14))
+
 ## [0.1.1] - 2026-12-15
 
 ### Agregado
@@ -36,5 +48,6 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 - README con instalación, API, decisiones técnicas y flujo de Git. ([#5](https://github.com/BJRM03/leasein-equipos/pull/5))
 - Configuración de despliegue en Render (Blueprint) con PostgreSQL en Neon. ([#6](https://github.com/BJRM03/leasein-equipos/pull/6))
 
+[1.0.0]: https://github.com/BJRM03/leasein-equipos/releases/tag/v1.0.0
 [0.1.1]: https://github.com/BJRM03/leasein-equipos/releases/tag/v0.1.1
 [0.1.0]: https://github.com/BJRM03/leasein-equipos/releases/tag/v0.1.0
